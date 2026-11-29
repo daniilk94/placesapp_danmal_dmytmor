@@ -1,15 +1,8 @@
-import { useState } from 'react';
 import type { CSSProperties } from 'react';
+import type { AuthProps, AuthMode } from '../interfaces';
+import { useState } from 'react';
+
 import { registerUser, loginUser } from '../services/authService';
-
-type AuthMode = 'Sign Up' | 'Log In';
-
-interface AuthProps {
-    onClose: () => void;
-    initialMode: AuthMode;
-    setIsAuthenticated: (value: boolean) => void;
-    setUserId: (value: number | null) => void;
-}
 
 function AuthWindow({
     onClose,

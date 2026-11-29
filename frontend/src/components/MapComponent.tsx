@@ -1,8 +1,16 @@
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import type { PlacesProps } from '../interfaces.ts';
 import type { CSSProperties } from 'react';
 
-const Map = ({ places }: PlacesProps) => {
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import TemporaryMarker from './TemporaryMarker.tsx';
+
+const Map = ({
+    places,
+    isSelectingLocation,
+    coordinates,
+    onCoordinatesChange,
+    onMarkerDrag,
+}: PlacesProps) => {
     const mapStyle: CSSProperties = {
         flex: 1,
         height: '100%',
@@ -13,15 +21,23 @@ const Map = ({ places }: PlacesProps) => {
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            {places.map((p) => (
-                <Marker key={p.ID} position={[p.Latitude, p.Longitude]}>
-                    <Popup>
-                        {p.Name}
-                        {<br />}({p.Latitude.toFixed(4)},{' '}
-                        {p.Longitude.toFixed(4)})
-                    </Popup>
-                </Marker>
-            ))}
+            {isSelectingLocation ? (
+                <TemporaryMarker
+                    coordinates={coordinates}
+                    onCoordinatesChange={onCoordinatesChange}
+                    onMarkerDrag={onMarkerDrag}
+                />
+            ) : (
+                places.map((p) => (
+                    <Marker key={p.ID} position={[p.Latitude, p.Longitude]}>
+                        <Popup>
+                            {p.Name}
+                            {<br />}({p.Latitude.toFixed(4)},{' '}
+                            {p.Longitude.toFixed(4)})
+                        </Popup>
+                    </Marker>
+                ))
+            )}
         </MapContainer>
     );
 };

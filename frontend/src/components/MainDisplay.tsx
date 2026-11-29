@@ -1,25 +1,30 @@
-import type { NewPlace } from '../interfaces';
 import type { CSSProperties } from 'react';
 import type { Place } from '../../../backend/src/types';
+import type { AuthMode, ViewMode, NewPlace, Coordinates } from '../interfaces';
 
 import ListOfPlaces from './ListOfPlaces';
 import MapComponent from './MapComponent';
 import { useAuth } from '../utils/useAuth';
 import { useState, useEffect } from 'react';
 import AuthWindow from './AuthWindow';
-import AddPlaceWindow from './AddPlaceWindow';
+import AddPlaceForm from './AddPlaceForm';
 import { addPlace, getAllPlaces } from '../services/placeService';
+
+const INITIAL_COORDINATES: Coordinates = {
+    latitude: 62.59,
+    longitude: 29.77,
+};
 
 const MainDisplay = () => {
     const { isAuthenticated, setIsAuthenticated, logout, userId, setUserId } =
         useAuth();
-    const [isAddPlaceOpen, setIsAddPlaceOpen] = useState(false);
-    
-    type authMode = 'Log In' | 'Sign Up' | null;
 
-    const [authMode, setAuthMode] = useState<authMode>(null);
-
+    const [viewMode, setViewMode] = useState<ViewMode>('list');
+    const [authMode, setAuthMode] = useState<AuthMode>(null);
     const [places, setPlaces] = useState<Place[]>([]);
+    const [coordinates, setCoordinates] =
+        useState<Coordinates>(INITIAL_COORDINATES);
+    const [tempMarkerUpdateCount, setTempMarkerUpdateCount] = useState(0);
 
     useEffect(() => {
         const fetchPlaces = async () => {
@@ -33,17 +38,20 @@ const MainDisplay = () => {
         fetchPlaces();
     }, []);
 
+    const handleOpenAddPlace = () => {
+        setCoordinates(INITIAL_COORDINATES);
+        setViewMode('addPlace');
+        setTempMarkerUpdateCount(0);
+    };
+
     const handleAddPlace = async (place: NewPlace) => {
         try {
             const addedPlace = await addPlace(place);
 
             setPlaces((previousPlaces) => [...previousPlaces, addedPlace]);
-            alert('Place added successfully!');
-
-            setIsAddPlaceOpen(false);
         } catch (error) {
             console.error(error);
-            alert('Failed to add place');
+            throw error;
         }
     };
 
@@ -83,7 +91,7 @@ const MainDisplay = () => {
                     <>
                         <button
                             style={buttonStyle}
-                            onClick={() => setIsAddPlaceOpen(true)}
+                            onClick={handleOpenAddPlace}
                         >
                             Add Place
                         </button>
@@ -112,8 +120,30 @@ const MainDisplay = () => {
             </header>
 
             <div style={contentStyle}>
-                <MapComponent places={places} />
-                <ListOfPlaces places={places} />
+                <MapComponent
+                    places={places}
+                    isSelectingLocation={viewMode === 'addPlace'}
+                    coordinates={coordinates}
+                    onCoordinatesChange={setCoordinates}
+                    onMarkerDrag={() =>
+                        setTempMarkerUpdateCount(
+                            (previousCount) => previousCount + 1,
+                        )
+                    }
+                />
+
+                {viewMode === 'list' ? (
+                    <ListOfPlaces places={places} />
+                ) : (
+                    <AddPlaceForm
+                        onClose={() => setViewMode('list')}
+                        onAddPlace={handleAddPlace}
+                        userId={userId}
+                        coordinates={coordinates}
+                        onCoordinatesChange={setCoordinates}
+                        tempMarkerUpdateCount={tempMarkerUpdateCount}
+                    />
+                )}
             </div>
 
             {authMode !== null && (
@@ -122,14 +152,6 @@ const MainDisplay = () => {
                     onClose={() => setAuthMode(null)}
                     setIsAuthenticated={setIsAuthenticated}
                     setUserId={setUserId}
-                />
-            )}
-
-            {isAddPlaceOpen && (
-                <AddPlaceWindow
-                    onClose={() => setIsAddPlaceOpen(false)}
-                    onAddPlace={handleAddPlace}
-                    userId={userId}
                 />
             )}
         </div>
