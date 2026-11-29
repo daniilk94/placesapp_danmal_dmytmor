@@ -11,4 +11,13 @@ export interface NewPlace {
     Longitude: number;
 }
 
+export interface RegisterData {
+    name: string;
+    password: string;
+}
 
+export interface LoginResponse {
+    ID: number;
+    Name: string;
+    Token: string;
+}
