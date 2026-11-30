@@ -122,22 +122,20 @@ const MainDisplay = () => {
         };
 
     const searchContainerStyle: CSSProperties = {
-        position: 'absolute',
-        top: '12px',
-        left: '40%',
-        zIndex: 1000,
-
         display: 'flex',
         gap: '6px',
         padding: '6px',
-
-        background: 'rgba(255, 255, 255, 0.85)',
+        width: '100%',
+        boxSizing: 'border-box',
+        background: 'rgba(255, 255, 255, 0.9)',
         backdropFilter: 'blur(6px)',
         borderRadius: '10px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
     };
 
     const searchInputStyle: CSSProperties = {
-        width: '180px',
+        flex: 1,
+        minWidth: 0,
         padding: '8px',
         border: 'none',
         outline: 'none',
@@ -152,16 +150,12 @@ const MainDisplay = () => {
     };
 
     const searchResultsStyle: CSSProperties = {
-        position: 'absolute',
-        top: '60px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: '250px',
+        width: '100%',
+        marginTop: '6px',
         maxHeight: '250px',
         overflowY: 'auto',
         background: 'white',
-        borderRadius: '10px',
-        zIndex: 1001,
+        borderRadius: '8px',
         boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
     };
 
@@ -170,6 +164,17 @@ const MainDisplay = () => {
         cursor: 'pointer',
         borderBottom: '1px solid #eee',
     };
+
+    const searchWrapperStyle: CSSProperties = {
+        position: 'absolute',
+        top: '12px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: 'min(400px, calc(100% - 24px))',
+        zIndex: 1001,
+    };
+
+
 
 
 
@@ -222,52 +227,51 @@ const MainDisplay = () => {
                         )}
                     </header>
 
-                    <div style={searchContainerStyle}>
-                        <input
-                            type="text"
-                            placeholder="Search places..."
-                            value={searchQuery}
-                            onChange={(e) => {
-                                const value = e.target.value;
-                                setSearchQuery(value);
-                                setIsSearchOpen(true);
-                                setSearchResults(searchPlaces(places, value));
-                            }}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
-                                    handleSearch();
-                                }
-                            }}
-                            style={searchInputStyle}
-                        />
+                    <div style={searchWrapperStyle}>
+                        <div style={searchContainerStyle}>
+                            <input
+                                type="text"
+                                placeholder="Search places..."
+                                value={searchQuery}
+                                onChange={(e) => {
+                                    const value = e.target.value;
 
-                        <button
-                            style={searchButtonStyle}
-                            onClick={handleSearch}
-                        >
-                            Search
-                        </button>
-                    </div>
-                    
-                    {isSearchOpen && searchQuery.trim() !== "" && (
-                        <div style={searchResultsStyle}>
-                            {searchResults.length > 0 ? (
-                                searchResults.map((place) => (
-                                    <div
-                                        key={place.ID}
-                                        style={searchResultItemStyle}
-                                        onClick={() => handleSelectPlace(place)}
-                                    >
-                                        {place.Name}
-                                    </div>
-                                ))
-                            ) : (
-                                <div style={searchResultItemStyle}>
-                                    No places found
-                                </div>
-                            )}
+                                    setSearchQuery(value);
+                                    setIsSearchOpen(true);
+                                    setSearchResults(searchPlaces(places, value));
+                                }}
+                                style={searchInputStyle}
+                            />
+
+                            <button
+                                style={searchButtonStyle}
+                                onClick={handleSearch}
+                            >
+                                Search
+                            </button>
                         </div>
-                    )}
+
+                        {isSearchOpen && searchQuery.trim() !== "" && (
+                            <div style={searchResultsStyle}>
+                                {searchResults.length > 0 ? (
+                                    searchResults.map((place) => (
+                                        <div
+                                            key={place.ID}
+                                            style={searchResultItemStyle}
+                                            onClick={() => handleSelectPlace(place)}
+                                        >
+                                            {place.Name}
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div style={searchResultItemStyle}>
+                                        No places found
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
                 </div>
 
                 {viewMode === 'list' ? (
