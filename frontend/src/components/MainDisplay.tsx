@@ -34,6 +34,7 @@ const MainDisplay = () => {
         longitude: number;
     } | null>(null);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const [selectedPlaceId, setSelectedPlaceId] = useState<number | null>(null);
     
     useEffect(() => {
         const fetchPlaces = async () => {
@@ -75,6 +76,8 @@ const MainDisplay = () => {
             latitude: place.Latitude,
             longitude: place.Longitude,
         });
+
+        setSelectedPlaceId(place.ID ?? null);
 
         setSearchResults([]);
         setSearchQuery(place.Name);
@@ -193,6 +196,8 @@ const MainDisplay = () => {
                             )
                         }
                         searchCoordinates={searchCoordinates}
+                        selectedPlaceId={selectedPlaceId}
+                        
                     />
 
                     <header style={headerStyle}>
