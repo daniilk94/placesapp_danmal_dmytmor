@@ -26,6 +26,8 @@ const MainDisplay = () => {
         useState<Coordinates>(INITIAL_COORDINATES);
     const [tempMarkerUpdateCount, setTempMarkerUpdateCount] = useState(0);
 
+    const [searchQuery, setSearchQuery] = useState("");
+
     useEffect(() => {
         const fetchPlaces = async () => {
             try {
@@ -55,6 +57,14 @@ const MainDisplay = () => {
         }
     };
 
+    const handleSearch = () => {
+        if (!searchQuery.trim()) {
+            return;
+        }
+
+        console.log("Searching for:", searchQuery);
+    };
+
     const containerStyle: CSSProperties = {
         display: 'flex',
         flexDirection: 'column',
@@ -64,7 +74,7 @@ const MainDisplay = () => {
 
     const headerStyle: CSSProperties = {
         position: 'absolute',
-        top: '10px',
+        top: '20px',
         right: '10px',
         zIndex: 1000,
 
@@ -90,9 +100,39 @@ const MainDisplay = () => {
     };
 
     const mapContainerStyle: CSSProperties = {
-    position: 'relative',
-    flex: 1,
-    minWidth: 0,
+        position: 'relative',
+        flex: 1,
+        minWidth: 0,
+        };
+
+    const searchContainerStyle: CSSProperties = {
+        position: 'absolute',
+        top: '12px',
+        left: '40%',
+        zIndex: 1000,
+
+        display: 'flex',
+        gap: '6px',
+        padding: '6px',
+
+        background: 'rgba(255, 255, 255, 0.85)',
+        backdropFilter: 'blur(6px)',
+        borderRadius: '10px',
+    };
+
+    const searchInputStyle: CSSProperties = {
+        width: '180px',
+        padding: '8px',
+        border: 'none',
+        outline: 'none',
+        background: 'transparent',
+    };
+
+    const searchButtonStyle: CSSProperties = {
+        padding: '8px 12px',
+        border: 'none',
+        borderRadius: '7px',
+        cursor: 'pointer',
     };
 
 
@@ -145,6 +185,22 @@ const MainDisplay = () => {
                             </>
                         )}
                     </header>
+                        <div style={searchContainerStyle}>
+                            <input
+                                type="text"
+                                placeholder="Search places..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                style={searchInputStyle}
+                            />
+
+                            <button
+                                style={searchButtonStyle}
+                                onClick={handleSearch}
+                            >
+                                Search
+                            </button>
+                        </div>
                 </div>
 
                 {viewMode === 'list' ? (
