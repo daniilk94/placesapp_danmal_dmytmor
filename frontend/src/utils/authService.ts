@@ -35,7 +35,7 @@ export async function loginUser(name: string, password: string) {
     if (!response.ok) {
         throw new Error(data.message || "Login failed");
     }
-
+    
     return data;
 }
 

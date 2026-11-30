@@ -15,24 +15,24 @@ function AddPlaceWindow({ onClose, onAddPlace }: AddPlaceWindowProps) {
     const [longitude, setLongitude] = useState("");
 
     const handleAddPlace = () => {
-    const id = Number(ID);
-    const lat = Number(latitude);
-    const lng = Number(longitude);
+        const id = Number(ID);
+        const lat = Number(latitude);
+        const lng = Number(longitude);
 
-    if (!ID.trim() || !name.trim() || !latitude.trim() || !longitude.trim()) {
-        alert("Please fill in all fields");
-        return;
-    }
+        if (!ID.trim() || !name.trim() || !latitude.trim() || !longitude.trim()) {
+            alert("Please fill in all fields");
+            return;
+        }
 
-    const newPlace: NewPlace = {
-        UserID: id,
-        Name: name.trim(),
-        Latitude: lat,
-        Longitude: lng
+        const newPlace: NewPlace = {
+            UserID: id,
+            Name: name.trim(),
+            Latitude: lat,
+            Longitude: lng
+        };
+
+        onAddPlace(newPlace);
     };
-
-    onAddPlace(newPlace);
-};
     const modalStyle: CSSProperties = {
         position: "fixed",
         top: 0,
