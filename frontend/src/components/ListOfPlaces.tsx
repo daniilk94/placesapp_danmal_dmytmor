@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { PlacesProps } from '../interfaces.ts';
 import ListElement from './ListElement.tsx';
 
-const ListOfPlaces = ({ places }: PlacesProps) => {
+const ListOfPlaces = ({ places }: Pick<PlacesProps, 'places'>) => {
     const listStyle: CSSProperties = {
         width: '30%',
         minWidth: '250px',

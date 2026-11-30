@@ -1,7 +1,35 @@
 import type { Place } from '../../backend/src/types';
 
+export interface Coordinates {
+    latitude: number;
+    longitude: number;
+}
+
+export interface CoordinateFieldsProps {
+    coordinates: Coordinates;
+    onCoordinatesChange: (coordinates: Coordinates) => void;
+    tempMarkerUpdateCount: number;
+}
+
 export type PlacesProps = {
     places: Place[];
+    isSelectingLocation: boolean;
+    coordinates: Coordinates;
+    onCoordinatesChange: (coordinates: Coordinates) => void;
+    onMarkerDrag: () => void;
+};
+
+export type TemporaryMarkerProps = {
+    coordinates: Coordinates;
+    onCoordinatesChange: (coordinates: Coordinates) => void;
+    onMarkerDrag: () => void;
+};
+
+export type MessageDisplayProps = {
+    message: {
+        text: string;
+        type: 'success' | 'error';
+    } | null;
 };
 
 export interface NewPlace {
@@ -11,4 +39,32 @@ export interface NewPlace {
     Longitude: number;
 }
 
+export interface RegisterData {
+    name: string;
+    password: string;
+}
 
+export interface LoginResponse {
+    ID: number;
+    Name: string;
+    Token: string;
+}
+
+export interface AuthProps {
+    onClose: () => void;
+    initialMode: AuthMode;
+    setIsAuthenticated: (value: boolean) => void;
+    setUserId: (value: number | null) => void;
+}
+
+export interface AddPlaceFormProps {
+    onClose: () => void;
+    onAddPlace: (place: NewPlace) => Promise<void>;
+    userId: number | null;
+    coordinates: Coordinates;
+    onCoordinatesChange: (coordinates: Coordinates) => void;
+    tempMarkerUpdateCount: number;
+}
+
+export type ViewMode = 'list' | 'addPlace';
+export type AuthMode = 'Log In' | 'Sign Up' | null;
