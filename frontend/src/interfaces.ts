@@ -17,6 +17,8 @@ export type PlacesProps = {
     coordinates: Coordinates;
     onCoordinatesChange: (coordinates: Coordinates) => void;
     onMarkerDrag: () => void;
+
+    searchCoordinates: Coordinates | null;
 };
 
 export type TemporaryMarkerProps = {

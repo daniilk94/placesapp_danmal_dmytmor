@@ -1,6 +1,7 @@
 import type { PlacesProps } from '../interfaces.ts';
 import type { CSSProperties } from 'react';
 
+import MapController from './MapController.tsx';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import TemporaryMarker from './TemporaryMarker.tsx';
 
@@ -10,6 +11,7 @@ const Map = ({
     coordinates,
     onCoordinatesChange,
     onMarkerDrag,
+    searchCoordinates,
 }: PlacesProps) => {
     const mapStyle: CSSProperties = {
         flex: 1,
@@ -21,6 +23,9 @@ const Map = ({
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
+
+            <MapController coordinates={searchCoordinates} />
+
             {isSelectingLocation ? (
                 <TemporaryMarker
                     coordinates={coordinates}

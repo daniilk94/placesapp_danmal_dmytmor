@@ -9,6 +9,7 @@ import { useState, useEffect } from 'react';
 import AuthWindow from './AuthWindow';
 import AddPlaceForm from './AddPlaceForm';
 import { addPlace, getAllPlaces } from '../services/placeService';
+import { searchPlaces } from '../services/searchService';
 
 const INITIAL_COORDINATES: Coordinates = {
     latitude: 62.59,
@@ -27,7 +28,13 @@ const MainDisplay = () => {
     const [tempMarkerUpdateCount, setTempMarkerUpdateCount] = useState(0);
 
     const [searchQuery, setSearchQuery] = useState("");
-
+    const [searchResults, setSearchResults] = useState<Place[]>([]);
+    const [searchCoordinates, setSearchCoordinates] = useState<{
+        latitude: number;
+        longitude: number;
+    } | null>(null);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    
     useEffect(() => {
         const fetchPlaces = async () => {
             try {
@@ -58,11 +65,20 @@ const MainDisplay = () => {
     };
 
     const handleSearch = () => {
-        if (!searchQuery.trim()) {
-            return;
-        }
+        const results = searchPlaces(places, searchQuery);
 
-        console.log("Searching for:", searchQuery);
+        setSearchResults(results);
+    };
+
+    const handleSelectPlace = (place: Place) => {
+        setSearchCoordinates({
+            latitude: place.Latitude,
+            longitude: place.Longitude,
+        });
+
+        setSearchResults([]);
+        setSearchQuery(place.Name);
+        setIsSearchOpen(false);
     };
 
     const containerStyle: CSSProperties = {
@@ -135,6 +151,26 @@ const MainDisplay = () => {
         cursor: 'pointer',
     };
 
+    const searchResultsStyle: CSSProperties = {
+        position: 'absolute',
+        top: '60px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: '250px',
+        maxHeight: '250px',
+        overflowY: 'auto',
+        background: 'white',
+        borderRadius: '10px',
+        zIndex: 1001,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+    };
+
+    const searchResultItemStyle: CSSProperties = {
+        padding: '10px',
+        cursor: 'pointer',
+        borderBottom: '1px solid #eee',
+    };
+
 
 
     return (
@@ -151,6 +187,7 @@ const MainDisplay = () => {
                                 (previousCount) => previousCount + 1,
                             )
                         }
+                        searchCoordinates={searchCoordinates}
                     />
 
                     <header style={headerStyle}>
@@ -175,7 +212,6 @@ const MainDisplay = () => {
                                 >
                                     Log In
                                 </button>
-
                                 <button
                                     style={buttonStyle}
                                     onClick={() => setAuthMode('Sign Up')}
@@ -185,22 +221,53 @@ const MainDisplay = () => {
                             </>
                         )}
                     </header>
-                        <div style={searchContainerStyle}>
-                            <input
-                                type="text"
-                                placeholder="Search places..."
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                style={searchInputStyle}
-                            />
 
-                            <button
-                                style={searchButtonStyle}
-                                onClick={handleSearch}
-                            >
-                                Search
-                            </button>
+                    <div style={searchContainerStyle}>
+                        <input
+                            type="text"
+                            placeholder="Search places..."
+                            value={searchQuery}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setSearchQuery(value);
+                                setIsSearchOpen(true);
+                                setSearchResults(searchPlaces(places, value));
+                            }}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    handleSearch();
+                                }
+                            }}
+                            style={searchInputStyle}
+                        />
+
+                        <button
+                            style={searchButtonStyle}
+                            onClick={handleSearch}
+                        >
+                            Search
+                        </button>
+                    </div>
+                    
+                    {isSearchOpen && searchQuery.trim() !== "" && (
+                        <div style={searchResultsStyle}>
+                            {searchResults.length > 0 ? (
+                                searchResults.map((place) => (
+                                    <div
+                                        key={place.ID}
+                                        style={searchResultItemStyle}
+                                        onClick={() => handleSelectPlace(place)}
+                                    >
+                                        {place.Name}
+                                    </div>
+                                ))
+                            ) : (
+                                <div style={searchResultItemStyle}>
+                                    No places found
+                                </div>
+                            )}
                         </div>
+                    )}
                 </div>
 
                 {viewMode === 'list' ? (
