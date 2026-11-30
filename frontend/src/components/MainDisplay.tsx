@@ -63,11 +63,16 @@ const MainDisplay = () => {
     };
 
     const headerStyle: CSSProperties = {
+        position: 'absolute',
+        top: '10px',
+        right: '10px',
+        zIndex: 1000,
+
         display: 'flex',
-        justifyContent: 'flex-end',
         alignItems: 'center',
-        padding: '12px 24px',
-        gap: '10px',
+        gap: '5px',
+
+        background: 'transparent'
     };
 
     const contentStyle: CSSProperties = {
@@ -84,53 +89,63 @@ const MainDisplay = () => {
         cursor: 'pointer',
     };
 
+    const mapContainerStyle: CSSProperties = {
+    position: 'relative',
+    flex: 1,
+    minWidth: 0,
+    };
+
+
+
     return (
         <div style={containerStyle}>
-            <header style={headerStyle}>
-                {isAuthenticated ? (
-                    <>
-                        <button
-                            style={buttonStyle}
-                            onClick={handleOpenAddPlace}
-                        >
-                            Add Place
-                        </button>
-                        <button style={buttonStyle}>Profile</button>
-                        <button style={buttonStyle} onClick={logout}>
-                            Log Out
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        <button
-                            style={buttonStyle}
-                            onClick={() => setAuthMode('Log In')}
-                        >
-                            Log In
-                        </button>
-
-                        <button
-                            style={buttonStyle}
-                            onClick={() => setAuthMode('Sign Up')}
-                        >
-                            Sign Up
-                        </button>
-                    </>
-                )}
-            </header>
-
             <div style={contentStyle}>
-                <MapComponent
-                    places={places}
-                    isSelectingLocation={viewMode === 'addPlace'}
-                    coordinates={coordinates}
-                    onCoordinatesChange={setCoordinates}
-                    onMarkerDrag={() =>
-                        setTempMarkerUpdateCount(
-                            (previousCount) => previousCount + 1,
-                        )
-                    }
-                />
+                <div style={mapContainerStyle}>
+                    <MapComponent
+                        places={places}
+                        isSelectingLocation={viewMode === 'addPlace'}
+                        coordinates={coordinates}
+                        onCoordinatesChange={setCoordinates}
+                        onMarkerDrag={() =>
+                            setTempMarkerUpdateCount(
+                                (previousCount) => previousCount + 1,
+                            )
+                        }
+                    />
+
+                    <header style={headerStyle}>
+                        {isAuthenticated ? (
+                            <>
+                                <button
+                                    style={buttonStyle}
+                                    onClick={handleOpenAddPlace}
+                                >
+                                    Add Place
+                                </button>
+                                <button style={buttonStyle}>Profile</button>
+                                <button style={buttonStyle} onClick={logout}>
+                                    Log Out
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <button
+                                    style={buttonStyle}
+                                    onClick={() => setAuthMode('Log In')}
+                                >
+                                    Log In
+                                </button>
+
+                                <button
+                                    style={buttonStyle}
+                                    onClick={() => setAuthMode('Sign Up')}
+                                >
+                                    Sign Up
+                                </button>
+                            </>
+                        )}
+                    </header>
+                </div>
 
                 {viewMode === 'list' ? (
                     <ListOfPlaces places={places} />
