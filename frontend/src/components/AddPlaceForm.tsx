@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import type { CSSProperties } from 'react';
 
 import type { NewPlace, AddPlaceFormProps } from '../interfaces';
 import CoordinateFields from './CoordinateFields';
 import MessageDisplay from './MessageDisplay';
+
+import { contentStyle,  inputStyle, addPlaceButtonStyle } from '../styles/styles';
 
 function AddPlaceForm({
     onClose,
@@ -78,30 +79,6 @@ function AddPlaceForm({
         }
     };
 
-    const contentStyle: CSSProperties = {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '15px',
-        backgroundColor: 'white',
-        padding: '20px',
-        boxSizing: 'border-box',
-        width: '30%',
-        minWidth: '250px',
-        height: '100%',
-        overflowY: 'auto',
-    };
-
-    const inputStyle: CSSProperties = {
-        padding: '10px',
-        borderRadius: '6px',
-        border: '1px solid #ccc',
-    };
-
-    const buttonStyle: CSSProperties = {
-        padding: '10px',
-        borderRadius: '6px',
-        cursor: 'pointer',
-    };
 
     return (
         <div style={contentStyle}>
@@ -123,7 +100,7 @@ function AddPlaceForm({
                 onCoordinatesChange={onCoordinatesChange}
                 tempMarkerUpdateCount={tempMarkerUpdateCount}
             />
-            <button style={buttonStyle} type="button" onClick={handleAddPlace}>
+            <button style={addPlaceButtonStyle} type="button" onClick={handleAddPlace}>
                 Add
             </button>
         </div>
