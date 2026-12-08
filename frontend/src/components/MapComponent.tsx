@@ -1,5 +1,5 @@
 import type { PlacesProps } from '../interfaces.ts';
-import type { CSSProperties} from 'react';
+import type { CSSProperties } from 'react';
 
 import { useState } from 'react';
 import MarkerScaler from './MarkerScaler';
@@ -48,26 +48,26 @@ const Map = ({
     return (
         <MapContainer style={mapStyle} center={[62.59, 29.77]} zoom={13}>
             <TileLayer
-        
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
             <MarkerScaler onZoomChange={setZoom} />
             <MapController coordinates={searchCoordinates} />
 
-            {places.map((p) => (
-                <Marker
-                    key={p.ID}
-                    position={[p.Latitude, p.Longitude]}
-                    icon={createMarkerIcon(zoom, p.ID === selectedPlaceId)}
-                >
-                    <Popup>
-                        {p.Name}
-                        <br />
-                        ({p.Latitude.toFixed(4)}, {p.Longitude.toFixed(4)})
-                    </Popup>
-                </Marker>
-            ))}
+            {!isSelectingLocation &&
+                places.map((p) => (
+                    <Marker
+                        key={p.ID}
+                        position={[p.Latitude, p.Longitude]}
+                        icon={createMarkerIcon(zoom, p.ID === selectedPlaceId)}
+                    >
+                        <Popup>
+                            {p.Name}
+                            <br />({p.Latitude.toFixed(4)},{' '}
+                            {p.Longitude.toFixed(4)})
+                        </Popup>
+                    </Marker>
+                ))}
 
             {isSelectingLocation && (
                 <TemporaryMarker
