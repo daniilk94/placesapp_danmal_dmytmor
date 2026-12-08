@@ -87,7 +87,10 @@ const MainDisplay = () => {
                 </div>
 
                 {viewMode === 'list' ? (
-                    <ListOfPlaces places={places} />
+                    <ListOfPlaces
+                        places={places}
+                        onSelectPlace={search.handleSelectPlace}
+                    />
                 ) : (
                     <AddPlaceForm
                         onClose={() => setViewMode('list')}

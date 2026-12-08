@@ -10,6 +10,16 @@ export interface CoordinateFieldsProps {
     onCoordinatesChange: (coordinates: Coordinates) => void;
 }
 
+export type ListElementProps = {
+    place: Place;
+    onSelect: (place: Place) => void;
+};
+
+export type ListOfPlacesProps = {
+    places: Place[];
+    onSelectPlace: (place: Place) => void;
+};
+
 export type PlacesProps = {
     places: Place[];
     isSelectingLocation: boolean;

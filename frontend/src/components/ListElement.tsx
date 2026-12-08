@@ -1,10 +1,11 @@
-type ListElementProps = {
-    name: string;
-};
-const ListElement = ({ name }: ListElementProps) => {
+import type { ListElementProps } from '../interfaces';
+
+const ListElement = ({ place, onSelect }: ListElementProps) => {
     return (
         <li>
-            <button>{name}</button>
+            <button type="button" onClick={() => onSelect(place)}>
+                {place.Name}
+            </button>
         </li>
     );
 };
