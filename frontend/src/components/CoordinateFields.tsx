@@ -21,7 +21,7 @@ const CoordinateFields = ({
         ) {
             onCoordinatesChange({
                 ...coordinates,
-                latitude: lat,
+                latitude: parseFloat(lat.toFixed(4)),
             });
         }
     };
@@ -37,7 +37,7 @@ const CoordinateFields = ({
         ) {
             onCoordinatesChange({
                 ...coordinates,
-                longitude: long,
+                longitude: parseFloat(long.toFixed(4)),
             });
         }
     };

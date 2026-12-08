@@ -18,8 +18,8 @@ const TemporaryMarker = ({
         const position = marker.getLatLng();
 
         onCoordinatesChange({
-            latitude: position.lat,
-            longitude: position.lng,
+            latitude: parseFloat(position.lat.toFixed(4)),
+            longitude: parseFloat(position.lng.toFixed(4)),
         });
     };
 
