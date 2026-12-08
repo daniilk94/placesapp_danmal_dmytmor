@@ -6,6 +6,7 @@ import type { Marker as LeafletMarker, LeafletEvent } from 'leaflet';
 const TemporaryMarker = ({
     coordinates,
     onCoordinatesChange,
+    setIcon,
 }: TemporaryMarkerProps) => {
     const map = useMap();
 
@@ -30,6 +31,7 @@ const TemporaryMarker = ({
             eventHandlers={{
                 dragend: handleDragEnd,
             }}
+            icon={setIcon}
         />
     );
 };

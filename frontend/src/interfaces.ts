@@ -1,4 +1,5 @@
 import type { Place } from '../../backend/src/types';
+import L from 'leaflet';
 
 export interface Coordinates {
     latitude: number;
@@ -32,6 +33,7 @@ export type PlacesProps = {
 export type TemporaryMarkerProps = {
     coordinates: Coordinates;
     onCoordinatesChange: (coordinates: Coordinates) => void;
+    setIcon: L.DivIcon;
 };
 
 export type MessageDisplayProps = {

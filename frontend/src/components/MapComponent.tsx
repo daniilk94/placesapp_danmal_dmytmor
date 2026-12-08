@@ -73,6 +73,7 @@ const Map = ({
                 <TemporaryMarker
                     coordinates={coordinates}
                     onCoordinatesChange={onCoordinatesChange}
+                    setIcon={createMarkerIcon(zoom, true)}
                 />
             )}
         </MapContainer>
