@@ -12,7 +12,6 @@ function AddPlaceForm({
     userId,
     coordinates,
     onCoordinatesChange,
-    tempMarkerUpdateCount,
 }: AddPlaceFormProps) {
     const [name, setName] = useState('');
     const [message, setMessage] = useState<{
@@ -98,7 +97,6 @@ function AddPlaceForm({
             <CoordinateFields
                 coordinates={coordinates}
                 onCoordinatesChange={onCoordinatesChange}
-                tempMarkerUpdateCount={tempMarkerUpdateCount}
             />
             <button style={addPlaceButtonStyle} type="button" onClick={handleAddPlace}>
                 Add

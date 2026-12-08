@@ -8,7 +8,6 @@ export interface Coordinates {
 export interface CoordinateFieldsProps {
     coordinates: Coordinates;
     onCoordinatesChange: (coordinates: Coordinates) => void;
-    tempMarkerUpdateCount: number;
 }
 
 export type PlacesProps = {
@@ -16,8 +15,6 @@ export type PlacesProps = {
     isSelectingLocation: boolean;
     coordinates: Coordinates;
     onCoordinatesChange: (coordinates: Coordinates) => void;
-    onMarkerDrag: () => void;
-
     searchCoordinates: Coordinates | null;
     selectedPlaceId: number | null;
 };
@@ -25,7 +22,6 @@ export type PlacesProps = {
 export type TemporaryMarkerProps = {
     coordinates: Coordinates;
     onCoordinatesChange: (coordinates: Coordinates) => void;
-    onMarkerDrag: () => void;
 };
 
 export type MessageDisplayProps = {
@@ -66,7 +62,6 @@ export interface AddPlaceFormProps {
     userId: number | null;
     coordinates: Coordinates;
     onCoordinatesChange: (coordinates: Coordinates) => void;
-    tempMarkerUpdateCount: number;
 }
 
 export type ViewMode = 'list' | 'addPlace';

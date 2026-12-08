@@ -36,7 +36,6 @@ const Map = ({
     isSelectingLocation,
     coordinates,
     onCoordinatesChange,
-    onMarkerDrag,
     searchCoordinates,
     selectedPlaceId,
 }: PlacesProps) => {
@@ -74,7 +73,6 @@ const Map = ({
                 <TemporaryMarker
                     coordinates={coordinates}
                     onCoordinatesChange={onCoordinatesChange}
-                    onMarkerDrag={onMarkerDrag}
                 />
             )}
         </MapContainer>

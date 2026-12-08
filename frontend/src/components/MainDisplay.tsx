@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import type { ViewMode, AuthMode, Coordinates } from '../interfaces';
@@ -39,13 +38,8 @@ const mapContainerStyle: React.CSSProperties = {
 };
 
 const MainDisplay = () => {
-    const {
-        isAuthenticated,
-        setIsAuthenticated,
-        logout,
-        userId,
-        setUserId,
-    } = useAuth();
+    const { isAuthenticated, setIsAuthenticated, logout, userId, setUserId } =
+        useAuth();
 
     const { places, handleAddPlace } = usePlaces();
 
@@ -54,34 +48,23 @@ const MainDisplay = () => {
     const [viewMode, setViewMode] = useState<ViewMode>('list');
     const [authMode, setAuthMode] = useState<AuthMode>(null);
 
-
     const [coordinates, setCoordinates] =
         useState<Coordinates>(INITIAL_COORDINATES);
-
-    const [tempMarkerUpdateCount, setTempMarkerUpdateCount] =
-        useState(0);
 
     const handleOpenAddPlace = () => {
         setCoordinates(INITIAL_COORDINATES);
         setViewMode('addPlace');
-        setTempMarkerUpdateCount(0);
     };
 
     return (
         <div style={containerStyle}>
             <div style={contentStyle}>
-
                 <div style={mapContainerStyle}>
                     <MapComponent
                         places={places}
                         isSelectingLocation={viewMode === 'addPlace'}
                         coordinates={coordinates}
                         onCoordinatesChange={setCoordinates}
-                        onMarkerDrag={() =>
-                            setTempMarkerUpdateCount(
-                                previous => previous + 1
-                            )
-                        }
                         searchCoordinates={search.searchCoordinates}
                         selectedPlaceId={search.selectedPlaceId}
                     />
@@ -112,12 +95,10 @@ const MainDisplay = () => {
                         userId={userId}
                         coordinates={coordinates}
                         onCoordinatesChange={setCoordinates}
-                        tempMarkerUpdateCount={tempMarkerUpdateCount}
                     />
                 )}
             </div>
 
-  
             {authMode !== null && (
                 <AuthWindow
                     initialMode={authMode}
@@ -131,4 +112,3 @@ const MainDisplay = () => {
 };
 
 export default MainDisplay;
-

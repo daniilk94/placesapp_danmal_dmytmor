@@ -6,7 +6,6 @@ import type { Marker as LeafletMarker, LeafletEvent } from 'leaflet';
 const TemporaryMarker = ({
     coordinates,
     onCoordinatesChange,
-    onMarkerDrag,
 }: TemporaryMarkerProps) => {
     const map = useMap();
 
@@ -22,7 +21,6 @@ const TemporaryMarker = ({
             latitude: position.lat,
             longitude: position.lng,
         });
-        onMarkerDrag();
     };
 
     return (
