@@ -3,7 +3,7 @@ import type { PlacesProps } from '../interfaces.ts';
 import { useState } from 'react';
 import MarkerScaler from './MarkerScaler';
 import MapController from './MapController.tsx';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import L from 'leaflet';
 import TemporaryMarker from './TemporaryMarker.tsx';
 
@@ -37,6 +37,7 @@ const Map = ({
     onCoordinatesChange,
     searchCoordinates,
     selectedPlaceId,
+    onSelectPlace,
 }: PlacesProps) => {
     const [zoom, setZoom] = useState(13);
     return (
@@ -54,13 +55,8 @@ const Map = ({
                         key={p.ID}
                         position={[p.Latitude, p.Longitude]}
                         icon={createMarkerIcon(zoom, p.ID === selectedPlaceId)}
-                    >
-                        <Popup>
-                            {p.Name}
-                            <br />({p.Latitude.toFixed(4)},{' '}
-                            {p.Longitude.toFixed(4)})
-                        </Popup>
-                    </Marker>
+                        eventHandlers={{ click: () => onSelectPlace(p) }}
+                    />
                 ))}
 
             {isSelectingLocation && (

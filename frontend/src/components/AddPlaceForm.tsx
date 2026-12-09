@@ -4,8 +4,6 @@ import type { NewPlace, AddPlaceFormProps } from '../interfaces';
 import CoordinateFields from './CoordinateFields';
 import MessageDisplay from './MessageDisplay';
 
-import { inputStyle, addPlaceButtonStyle } from '../styles/styles';
-
 function AddPlaceForm({
     onClose,
     onAddPlace,
@@ -82,12 +80,16 @@ function AddPlaceForm({
         <div className="d-flex flex-column gap-3 bg-white p-3 w-100 h-100 overflow-auto">
             <h2>Add new place</h2>
 
-            <button type="button" onClick={onClose}>
+            <button
+                className="btn btn-outline-secondary"
+                type="button"
+                onClick={onClose}
+            >
                 Back
             </button>
             <MessageDisplay message={message} />
             <input
-                style={inputStyle}
+                className="form-control"
                 type="text"
                 placeholder="Name"
                 value={name}
@@ -98,7 +100,7 @@ function AddPlaceForm({
                 onCoordinatesChange={onCoordinatesChange}
             />
             <button
-                style={addPlaceButtonStyle}
+                className="btn btn-success"
                 type="button"
                 onClick={handleAddPlace}
             >

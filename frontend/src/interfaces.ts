@@ -20,6 +20,7 @@ export type ListElementProps = {
 export type ListOfPlacesProps = {
     places: Place[];
     onSelectPlace: (place: Place) => void;
+    selectedPlaceId: number | null;
 };
 
 export type PlacesProps = {
@@ -29,6 +30,7 @@ export type PlacesProps = {
     onCoordinatesChange: (coordinates: Coordinates) => void;
     searchCoordinates: Coordinates | null;
     selectedPlaceId: number | null;
+    onSelectPlace: (place: Place) => void;
 };
 
 export type TemporaryMarkerProps = {

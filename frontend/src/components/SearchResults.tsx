@@ -1,6 +1,4 @@
-
 import type { Place } from '../../../backend/src/types';
-import { searchResultItemStyle } from '../styles/styles';
 
 interface Props {
     results: Place[];
@@ -9,27 +7,20 @@ interface Props {
 
 const SearchResults = ({ results, onSelect }: Props) => {
     return (
-        <div style={{
-            width: '100%',
-            marginTop: '6px',
-            maxHeight: '250px',
-            overflowY: 'auto',
-            background: 'white',
-            borderRadius: '8px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-        }}>
+        <div className="list-group w-100 mt-2 overflow-auto search-results">
             {results.length > 0 ? (
-                results.map(place => (
-                    <div
+                results.map((place) => (
+                    <button
                         key={place.ID}
-                        style={searchResultItemStyle}
+                        type="button"
+                        className="list-group-item list-group-item-action"
                         onClick={() => onSelect(place)}
                     >
                         {place.Name}
-                    </div>
+                    </button>
                 ))
             ) : (
-                <div style={searchResultItemStyle}>
+                <div className="list-group-item text-muted">
                     No places found
                 </div>
             )}
