@@ -14,6 +14,7 @@ export interface CoordinateFieldsProps {
 export type ListElementProps = {
     place: Place;
     onSelect: (place: Place) => void;
+    isSelected: boolean;
 };
 
 export type ListOfPlacesProps = {

@@ -7,7 +7,12 @@ const ListOfPlaces = ({ places, onSelectPlace }: ListOfPlacesProps) => {
     return (
         <ul style={listStyle}>
             {places.map((place) => (
-                <ListElement key={place.ID} place={place} onSelect={onSelectPlace} />
+                <ListElement
+                    key={place.ID}
+                    place={place}
+                    onSelect={onSelectPlace}
+                    isSelected={false}
+                />
             ))}
         </ul>
     );

@@ -1,6 +1,4 @@
-
 import type { CSSProperties } from 'react';
-
 
 // for search
 export const searchWrapperStyle: CSSProperties = {
@@ -46,7 +44,6 @@ export const searchResultItemStyle: CSSProperties = {
     borderBottom: '1px solid #eee',
 };
 
-
 //for a header
 export const headerButtonStyle: React.CSSProperties = {
     padding: '5px',
@@ -66,10 +63,12 @@ export const listStyle: CSSProperties = {
     padding: '16px',
     boxSizing: 'border-box',
     listStyle: 'none',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
 };
 
-
-// add place 
+// add place
 export const contentStyle: CSSProperties = {
     display: 'flex',
     flexDirection: 'column',
@@ -95,6 +94,12 @@ export const addPlaceButtonStyle: CSSProperties = {
     cursor: 'pointer',
 };
 
-
-
-
+export const listElementStyle: CSSProperties = {
+    width: '100%',
+    minHeight: '48px',
+    color: 'white',
+    border: 'none',
+    borderRadius: '6px',
+    textAlign: 'center',
+    cursor: 'pointer',
+};
