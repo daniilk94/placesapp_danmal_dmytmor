@@ -1,10 +1,9 @@
 import type { PlacesProps } from '../interfaces.ts';
-import type { CSSProperties } from 'react';
 
 import { useState } from 'react';
 import MarkerScaler from './MarkerScaler';
 import MapController from './MapController.tsx';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import L from 'leaflet';
 import TemporaryMarker from './TemporaryMarker.tsx';
 
@@ -38,15 +37,11 @@ const Map = ({
     onCoordinatesChange,
     searchCoordinates,
     selectedPlaceId,
+    onSelectPlace,
 }: PlacesProps) => {
-    const mapStyle: CSSProperties = {
-        flex: 1,
-        height: '100%',
-    };
-
     const [zoom, setZoom] = useState(13);
     return (
-        <MapContainer style={mapStyle} center={[62.59, 29.77]} zoom={13}>
+        <MapContainer className="w-100 h-100" center={[62.59, 29.77]} zoom={13}>
             <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -60,13 +55,8 @@ const Map = ({
                         key={p.ID}
                         position={[p.Latitude, p.Longitude]}
                         icon={createMarkerIcon(zoom, p.ID === selectedPlaceId)}
-                    >
-                        <Popup>
-                            {p.Name}
-                            <br />({p.Latitude.toFixed(4)},{' '}
-                            {p.Longitude.toFixed(4)})
-                        </Popup>
-                    </Marker>
+                        eventHandlers={{ click: () => onSelectPlace(p) }}
+                    />
                 ))}
 
             {isSelectingLocation && (

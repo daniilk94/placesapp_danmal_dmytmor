@@ -1,0 +1,15 @@
+.map-overlay {
+    z-index: 1001;
+}
+
+.search-results {
+    max-height: 250px;
+}
+
+.auth-modal-content {
+    max-width: 350px;
+}
+
+.auth-modal-overlay {
+    z-index: 1100;
+}

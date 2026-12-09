@@ -1,11 +1,4 @@
 import type { CoordinateFieldsProps } from '../interfaces';
-import type { CSSProperties } from 'react';
-
-const inputStyle: CSSProperties = {
-    padding: '10px',
-    borderRadius: '6px',
-    border: '1px solid #ccc',
-};
 
 const CoordinateFields = ({
     coordinates,
@@ -42,24 +35,33 @@ const CoordinateFields = ({
         }
     };
     return (
-        <div>
-            <input
-                style={inputStyle}
-                type="number"
-                placeholder="Latitude"
-                step="any"
-                value={coordinates.latitude}
-                onChange={handleLatitudeChange}
-            />
-
-            <input
-                style={inputStyle}
-                type="number"
-                placeholder="Longitude"
-                step="any"
-                value={coordinates.longitude}
-                onChange={handleLongitudeChange}
-            />
+        <div className="d-flex flex-column gap-2">
+            <div>
+                <label htmlFor="latitude" className="form-label">
+                    Latitude:
+                </label>
+                <input
+                    id="latitude"
+                    className="form-control"
+                    type="number"
+                    placeholder="Latitude"
+                    step="any"
+                    value={coordinates.latitude}
+                    onChange={handleLatitudeChange}
+                />
+                <label htmlFor="longitude" className="form-label">
+                    Longitude:
+                </label>
+                <input
+                    id="longitude"
+                    className="form-control"
+                    type="number"
+                    placeholder="Longitude"
+                    step="any"
+                    value={coordinates.longitude}
+                    onChange={handleLongitudeChange}
+                />
+            </div>
         </div>
     );
 };

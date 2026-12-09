@@ -1,12 +1,5 @@
-
 import type { Place } from '../../../backend/src/types';
 import SearchResults from './SearchResults';
-import {
-    searchContainerStyle,
-    searchInputStyle,
-    searchButtonStyle,
-    searchWrapperStyle,
-} from '../styles/styles';
 
 interface Props {
     searchQuery: string;
@@ -26,20 +19,17 @@ const PlaceSearch = ({
     onSelectPlace,
 }: Props) => {
     return (
-        <div style={searchWrapperStyle}>
-            <div style={searchContainerStyle}>
+        <div className="w-100 flex-grow-1 position-relative">
+            <div className="input-group">
                 <input
                     type="text"
                     placeholder="Search places..."
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    style={searchInputStyle}
+                    className="form-control"
                 />
 
-                <button
-                    style={searchButtonStyle}
-                    onClick={onSearch}
-                >
+                <button className="btn btn-primary" onClick={onSearch}>
                     Search
                 </button>
             </div>

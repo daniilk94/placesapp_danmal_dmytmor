@@ -1,7 +1,4 @@
-
 import type { AuthMode } from '../interfaces';
-
-import { headerButtonStyle } from '../styles/styles';
 
 interface Props {
     isAuthenticated: boolean;
@@ -10,7 +7,6 @@ interface Props {
     onLogout: () => void;
 }
 
-
 const AppHeader = ({
     isAuthenticated,
     onAddPlace,
@@ -18,40 +14,28 @@ const AppHeader = ({
     onLogout,
 }: Props) => {
     return (
-        <header style={{
-            position: 'absolute',
-            top: '20px',
-            right: '10px',
-            zIndex: 1000,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '5px',
-        }}>
+        <header className="d-flex align-items-center gap-2 flex-shrink-0">
             {isAuthenticated ? (
                 <>
-                    <button style={headerButtonStyle} onClick={onAddPlace}>
+                    <button className="btn btn-success" onClick={onAddPlace}>
                         Add Place
                     </button>
 
-                    <button style={headerButtonStyle}>
-                        Profile
-                    </button>
-
-                    <button style={headerButtonStyle} onClick={onLogout}>
+                    <button className="btn btn-danger" onClick={onLogout}>
                         Log Out
                     </button>
                 </>
             ) : (
                 <>
                     <button
-                        style={headerButtonStyle}
+                        className="btn btn-success"
                         onClick={() => onOpenAuth('Log In')}
                     >
                         Log In
                     </button>
 
                     <button
-                        style={headerButtonStyle}
+                        className="btn btn-info"
                         onClick={() => onOpenAuth('Sign Up')}
                     >
                         Sign Up
