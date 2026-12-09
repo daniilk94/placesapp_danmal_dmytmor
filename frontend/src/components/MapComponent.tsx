@@ -1,5 +1,4 @@
 import type { PlacesProps } from '../interfaces.ts';
-import type { CSSProperties } from 'react';
 
 import { useState } from 'react';
 import MarkerScaler from './MarkerScaler';
@@ -39,14 +38,9 @@ const Map = ({
     searchCoordinates,
     selectedPlaceId,
 }: PlacesProps) => {
-    const mapStyle: CSSProperties = {
-        flex: 1,
-        height: '100%',
-    };
-
     const [zoom, setZoom] = useState(13);
     return (
-        <MapContainer style={mapStyle} center={[62.59, 29.77]} zoom={13}>
+        <MapContainer className="w-100 h-100" center={[62.59, 29.77]} zoom={13}>
             <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

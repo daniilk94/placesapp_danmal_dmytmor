@@ -18,25 +18,6 @@ const INITIAL_COORDINATES: Coordinates = {
     longitude: 29.77,
 };
 
-const containerStyle: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    width: '100%',
-    height: '95dvh',
-};
-
-const contentStyle: React.CSSProperties = {
-    display: 'flex',
-    flex: 1,
-    minHeight: 0,
-};
-
-const mapContainerStyle: React.CSSProperties = {
-    position: 'relative',
-    flex: 1,
-    minWidth: 0,
-};
-
 const MainDisplay = () => {
     const { isAuthenticated, setIsAuthenticated, logout, userId, setUserId } =
         useAuth();
@@ -57,49 +38,52 @@ const MainDisplay = () => {
     };
 
     return (
-        <div style={containerStyle}>
-            <div style={contentStyle}>
-                <div style={mapContainerStyle}>
-                    <MapComponent
-                        places={places}
-                        isSelectingLocation={viewMode === 'addPlace'}
-                        coordinates={coordinates}
-                        onCoordinatesChange={setCoordinates}
-                        searchCoordinates={search.searchCoordinates}
-                        selectedPlaceId={search.selectedPlaceId}
-                    />
+        <div className="container-fluid vh-100 d-flex flex-column p-0 overflow-hidden">
+            <div className="row g-0 flex-grow-1 flex-column flex-md-row flex-nowrap overflow-hidden">
+                <div className="col col-md-8 overflow-hidden">
+                    <div className="w-100 h-100 position-relative">
+                        <MapComponent
+                            places={places}
+                            isSelectingLocation={viewMode === 'addPlace'}
+                            coordinates={coordinates}
+                            onCoordinatesChange={setCoordinates}
+                            searchCoordinates={search.searchCoordinates}
+                            selectedPlaceId={search.selectedPlaceId}
+                        />
 
-                    <AppHeader
-                        isAuthenticated={isAuthenticated}
-                        onAddPlace={handleOpenAddPlace}
-                        onOpenAuth={setAuthMode}
-                        onLogout={logout}
-                    />
+                        <AppHeader
+                            isAuthenticated={isAuthenticated}
+                            onAddPlace={handleOpenAddPlace}
+                            onOpenAuth={setAuthMode}
+                            onLogout={logout}
+                        />
 
-                    <PlaceSearch
-                        searchQuery={search.searchQuery}
-                        searchResults={search.searchResults}
-                        isSearchOpen={search.isSearchOpen}
-                        onSearchChange={search.handleSearchChange}
-                        onSearch={search.handleSearch}
-                        onSelectPlace={search.handleSelectPlace}
-                    />
+                        <PlaceSearch
+                            searchQuery={search.searchQuery}
+                            searchResults={search.searchResults}
+                            isSearchOpen={search.isSearchOpen}
+                            onSearchChange={search.handleSearchChange}
+                            onSearch={search.handleSearch}
+                            onSelectPlace={search.handleSelectPlace}
+                        />
+                    </div>
                 </div>
-
-                {viewMode === 'list' ? (
-                    <ListOfPlaces
-                        places={places}
-                        onSelectPlace={search.handleSelectPlace}
-                    />
-                ) : (
-                    <AddPlaceForm
-                        onClose={() => setViewMode('list')}
-                        onAddPlace={handleAddPlace}
-                        userId={userId}
-                        coordinates={coordinates}
-                        onCoordinatesChange={setCoordinates}
-                    />
-                )}
+                <div className="col col-md-4 overflow-auto">
+                    {viewMode === 'list' ? (
+                        <ListOfPlaces
+                            places={places}
+                            onSelectPlace={search.handleSelectPlace}
+                        />
+                    ) : (
+                        <AddPlaceForm
+                            onClose={() => setViewMode('list')}
+                            onAddPlace={handleAddPlace}
+                            userId={userId}
+                            coordinates={coordinates}
+                            onCoordinatesChange={setCoordinates}
+                        />
+                    )}
+                </div>
             </div>
 
             {authMode !== null && (

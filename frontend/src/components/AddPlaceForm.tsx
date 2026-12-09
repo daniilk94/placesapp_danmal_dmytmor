@@ -4,7 +4,7 @@ import type { NewPlace, AddPlaceFormProps } from '../interfaces';
 import CoordinateFields from './CoordinateFields';
 import MessageDisplay from './MessageDisplay';
 
-import { contentStyle,  inputStyle, addPlaceButtonStyle } from '../styles/styles';
+import { inputStyle, addPlaceButtonStyle } from '../styles/styles';
 
 function AddPlaceForm({
     onClose,
@@ -78,9 +78,8 @@ function AddPlaceForm({
         }
     };
 
-
     return (
-        <div style={contentStyle}>
+        <div className="d-flex flex-column gap-3 bg-white p-3 w-100 h-100 overflow-auto">
             <h2>Add new place</h2>
 
             <button type="button" onClick={onClose}>
@@ -98,7 +97,11 @@ function AddPlaceForm({
                 coordinates={coordinates}
                 onCoordinatesChange={onCoordinatesChange}
             />
-            <button style={addPlaceButtonStyle} type="button" onClick={handleAddPlace}>
+            <button
+                style={addPlaceButtonStyle}
+                type="button"
+                onClick={handleAddPlace}
+            >
                 Add
             </button>
         </div>
