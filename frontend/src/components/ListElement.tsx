@@ -5,7 +5,7 @@ const ListElement = ({ place, onSelect, isSelected }: ListElementProps) => {
         <li id={`place-${place.ID}`}>
             <button
                 type="button"
-                className={`btn w-100 text-white ${isSelected ? 'btn-danger' : 'btn-primary'}`}
+                className={`btn w-100  ${isSelected ? 'btn-primary' : 'btn-outline-primary'}`}
                 style={{
                     minHeight: '48px',
                 }}

@@ -13,3 +13,7 @@
 .auth-modal-overlay {
     z-index: 1100;
 }
+
+.list-button:hover {
+    color: 'white';
+}

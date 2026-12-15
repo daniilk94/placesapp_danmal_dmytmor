@@ -100,7 +100,7 @@ function AddPlaceForm({
                 onCoordinatesChange={onCoordinatesChange}
             />
             <button
-                className="btn btn-success"
+                className="btn btn-primary"
                 type="button"
                 onClick={handleAddPlace}
             >

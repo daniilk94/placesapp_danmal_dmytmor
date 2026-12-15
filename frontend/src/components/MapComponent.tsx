@@ -10,7 +10,8 @@ import TemporaryMarker from './TemporaryMarker.tsx';
 const createMarkerIcon = (zoom: number, selected: boolean) => {
     const size = Math.max(12, Math.min(40, zoom * 2));
 
-    const color = selected ? '#ff3333' : '#3388ff';
+    const color = selected ? '#3388ff' : '#ffffff';
+    const borderColor = selected ? '#ffffff' : '#3388ff';
 
     return L.divIcon({
         className: '',
@@ -19,7 +20,7 @@ const createMarkerIcon = (zoom: number, selected: boolean) => {
                 width: ${size}px;
                 height: ${size}px;
                 background: ${color};
-                border: 3px solid white;
+                border: 3px solid ${borderColor};
                 border-radius: 50% 50% 50% 0;
                 transform: rotate(-45deg);
                 box-shadow: 0 2px 5px rgba(0,0,0,0.4);
