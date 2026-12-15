@@ -44,6 +44,7 @@ const MainDisplay = () => {
     }, [search.selectedPlaceId]);
 
     return (
+
         <div className="container-fluid vh-100 d-flex flex-column p-0 overflow-hidden">
             <div className="row g-0 flex-grow-1 flex-column flex-md-row flex-nowrap overflow-hidden">
                 <div className="col col-md-8 overflow-hidden">
